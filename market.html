@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Gemoy - Shopping Time!</title>
+    <style>
+        :root {
+            --pink-soft: #ffafcc;
+            --yellow-shop: #ffea00; /* Kuning Keranjang Terang */
+            --blue-cute: #a2d2ff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff5f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Mewah tapi Lucu */
+        header {
+            background: linear-gradient(135deg, var(--pink-soft), #ffc8dd);
+            padding: 30px;
+            text-align: center;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 20px rgba(255, 175, 204, 0.3);
+        }
+
+        .logo { font-size: 2.5rem; color: white; text-shadow: 3px 3px #ff85a1; margin: 0; }
+
+        /* Grid Produk */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 15px;
+            border: 4px solid var(--blue-cute);
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover { transform: scale(1.05); border-color: var(--pink-soft); }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            background: #eee;
+        }
+
+        .price { color: #ff4d6d; font-weight: bold; font-size: 1.2rem; }
+
+        /* Tombol Beli */
+        .btn-buy {
+            background: var(--yellow-shop);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 0 #d4c400;
+        }
+
+        .btn-buy:active { transform: translateY(4px); box-shadow: none; }
+
+        /* --- INI KERANJANG KUNING MELAYANGNYA --- */
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--yellow-shop);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 999;
+            border: 3px solid white;
+            animation: bounce 2s infinite;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: red;
+            color: white;
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 50%;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="logo">🌸 Toko Gemoy 🌸</h1>
+        <p style="color: white; font-weight: bold;">Koleksi Barang Terlucu di Dunia!</p>
+    </header>
+
+    <div class="container" id="box-produk"></div>
+
+    <div class="floating-cart" onclick="alert('Keranjang belanja kamu dibuka!')">
+        🛒
+        <div class="cart-count">0</div>
+    </div>
+
+    <script>
+        // Data gambar yang lebih sesuai (menggunakan Unsplash biar pasti keluar barangnya)
+        const items = [
+            { n: "Boneka Catnip", p: "45.000", i: "boneka.jfif" },
+            { n: "Lampu Tidur", p: "120.000", i: "lampu.jfif" },
+            { n: "Notebook Pink", p: "25.000", i: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=300&q=80" },
+            { n: "Kacamata Gaya", p: "55.000", i: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=300&q=80" },
+            { n: "Cangkir Beruang", p: "35.000", i: "cangkir.jfif" },
+            { n: "Tas Kelinci", p: "150.000", i: "tas.jpg" }
+        ];
+
+        const container = document.getElementById('box-produk');
+        let count = 0;
+
+        items.forEach(it => {
+            container.innerHTML += `
+                <div class="card">
+                    <img src="${it.i}">
+                    <h3 style="margin: 10px 0 5px;">${it.n}</h3>
+                    <p class="price">Rp ${it.p}</p>
+                    <button class="btn-buy" onclick="tambah()">+ Masukkan Keranjang</button>
+                </div>
+            `;
+        });
+
+        function tambah() {
+            count++;
+            document.querySelector('.cart-count').innerText = count;
+        }
+    </script>
+</body>
+</html>
